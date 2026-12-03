@@ -60,9 +60,9 @@
     "@williamthorsen/toolbelt.errors": "0.11.4",
     "@xterm/addon-serialize": "0.14.0",
     "@xterm/headless": "6.0.0",
-    "hono": "4.13.19",
-    "node-pty": "1.2.0-beta.18",
-    "ws": "8.23.0",
+    "hono": "4.13.23",
+    "node-pty": "1.2.0-beta.19",
+    "ws": "8.23.1",
     "zod": "catalog:"
   },
   "devDependencies": {
