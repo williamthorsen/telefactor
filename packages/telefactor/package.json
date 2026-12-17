@@ -54,15 +54,15 @@
     "prepublishOnly": "nmr build"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
+    "@hono/node-server": "2.1.13",
     "@modelcontextprotocol/server": "2.5.0",
     "@williamthorsen/terminal-react": "catalog:",
-    "@williamthorsen/toolbelt.errors": "0.11.4",
+    "@williamthorsen/toolbelt.errors": "0.12.0",
     "@xterm/addon-serialize": "0.14.0",
     "@xterm/headless": "6.0.0",
-    "hono": "5.0.1",
+    "hono": "5.0.3",
     "node-pty": "1.2.0-beta.19",
-    "ws": "8.23.2",
+    "ws": "8.23.3",
     "zod": "catalog:"
   },
   "devDependencies": {
