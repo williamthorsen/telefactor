@@ -10,15 +10,15 @@ catalog:
   '@types/node': 24.19.5
   '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
-  '@vitejs/plugin-react': 6.3.1
-  '@williamthorsen/nmr': 2.7.0
+  '@vitejs/plugin-react': 6.4.0
+  '@williamthorsen/nmr': 2.8.0
   '@williamthorsen/terminal-react': 0.2.0
   eslint: 10.17.0
   eslint-plugin-react: 7.37.5
   happy-dom: 21.0.4
   react: 19.3.1
   react-dom: 19.3.1
-  vite: 8.4.4
+  vite: 8.4.5
   vitest: 5.1.2
   zod: 4.6.7
 
