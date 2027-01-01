@@ -47,9 +47,11 @@ const builtInHarnessesSchema = z
     const names = Object.keys(builtIn.harnesses);
     if (names.length === 0) {
       context.addIssue({ code: 'custom', path: ['harnesses'], message: 'Define at least one harness' });
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-never -- zod's documented transform abort.
       return z.NEVER;
     }
     const defaultName = checkDefaultName(builtIn.harnesses, builtIn.default ?? findOnlyName(names), context);
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-never -- zod's documented transform abort.
     if (defaultName === undefined) return z.NEVER;
     return { default: defaultName, harnesses: builtIn.harnesses };
   });
@@ -117,6 +119,7 @@ export function buildHarnessConfigSchema<S extends z.ZodObject>(
     const unnamedDefault =
       configuredHarnesses === undefined ? fallback.default : findOnlyName(Object.keys(configuredHarnesses));
     const defaultName = checkDefaultName(harnesses, configuredDefault ?? unnamedDefault, context);
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-never -- zod's documented transform abort.
     if (defaultName === undefined || !app.success) return z.NEVER;
     return { default: defaultName, timeoutMinutes, harnesses, app: app.data };
   });
