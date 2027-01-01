@@ -11,7 +11,7 @@ catalog:
   '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
   '@vitejs/plugin-react': 6.4.0
-  '@williamthorsen/nmr': 2.10.0
+  '@williamthorsen/nmr': 2.11.0
   '@williamthorsen/terminal-react': 0.2.0
   eslint: 10.17.0
   eslint-plugin-react: 7.37.5
@@ -41,7 +41,3 @@ savePrefix: ''
 # Refuse a release whose provenance is weaker than that of an earlier release of the same package,
 # which can signal a compromised publisher.
 trustPolicy: no-downgrade
-trustPolicyExclude:
-  # The 6.x backport of the ReDoS fix, published by an npm CLI maintainer without provenance after 7.x gained it;
-  # `@babel/core` requires `^6`.
-  - semver@6.3.1

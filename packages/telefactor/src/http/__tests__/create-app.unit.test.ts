@@ -122,7 +122,7 @@ describe(createTelefactorApp, () => {
   it("passes a transforming field in its input form, and refuses one that the job's refinement rejects", async () => {
     const input = z
       .object({ count: z.string().transform((value) => value.length) })
-      .refine(({ count }) => count < 4, { path: ['count'], message: 'Too long' });
+      .refine(({ count }) => count < 4, { path: ['count'], error: 'Too long' });
     const { app, starts } = createFixture({ job: defineJob({ input, result: z.unknown() }) });
 
     expect((await postJob(app, { prompt: 'hi', count: 'abc' })).status).toBe(201);
