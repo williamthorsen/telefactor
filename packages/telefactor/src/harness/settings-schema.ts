@@ -29,7 +29,7 @@ export const harnessSchema = z
   })
   .refine((harness) => harness.mcpArgs === undefined || harness.interactive !== undefined, {
     path: ['mcpArgs'],
-    message: 'Define `interactive` to use `mcpArgs`',
+    error: 'Define `interactive` to use `mcpArgs`',
   });
 
 export type Harness = z.output<typeof harnessSchema>;
