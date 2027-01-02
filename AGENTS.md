@@ -36,6 +36,8 @@ Scripts not in the `nmr` registry — per-package scripts such as `dev`, `previe
 
 A package that publishes a library compiles via `nmr compile`, which runs the `nmr-compile` bin from `@williamthorsen/nmr`. It uses the TypeScript compiler API to emit a package's `src` to `dist/esm` as `.js` and `.d.ts` in one pass, rewriting relative `.ts` → `.js` specifiers and tsconfig `paths` aliases in both outputs, and skipping work when inputs are unchanged. There is no repo-local build script to maintain; build fixes arrive via an `@williamthorsen/nmr` version bump.
 
+The playground reads the package's types from its build output. Its own scripts compile the package first, but a lint run from the root does not: In a tree without `packages/telefactor/dist`, run `nmr build` before `nmr lint:check` or `nmr lint:strict`, or the playground's files report type-aware errors that the source does not contain.
+
 ### Testing
 
 Vitest, configured through the factories in `@williamthorsen/nmr/vitest`, which give every config the same four tier projects.
