@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   code-quality:
-    uses: williamthorsen/.github/.github/workflows/code-quality-pnpm-workflow.yaml@v8
+    uses: williamthorsen/.github/.github/workflows/code-quality-pnpm-workflow.yaml@workflow/code-quality-pnpm-v8
     # The legs together run every constituent of `nmr ci`, plus `shellcheck`. Build runs in a leg of
     # its own, because it is the longest check. The playground reads the telefactor package's types
     # from its build output: Its typecheck:pre and test:pre hooks compile the package, and the lint
