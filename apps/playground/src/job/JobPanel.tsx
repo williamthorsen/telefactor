@@ -12,20 +12,20 @@ export function JobPanel({ client, harness, pollIntervalMs = DEFAULT_POLL_INTERV
   const [error, setError] = useState<unknown>();
   const [isStarting, setIsStarting] = useState(false);
   const isRunning = job?.status === 'running' && error === undefined;
-  const cancelButton = useRef<HTMLButtonElement>(null);
-  const runButton = useRef<HTMLButtonElement>(null);
-  const promptField = useRef<HTMLTextAreaElement>(null);
-  const shouldRestoreFocus = useRef(false);
+  const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const runButtonRef = useRef<HTMLButtonElement>(null);
+  const promptFieldRef = useRef<HTMLTextAreaElement>(null);
+  const shouldRestoreFocusRef = useRef(false);
   // A settled cancel stops the poll at once; the effect's cleanup would run only after React commits.
-  const stopPolling = useRef<() => void>(undefined);
+  const stopPollingRef = useRef<() => void>(undefined);
   // Counts the jobs started; a cancel that settles after a later start belongs to a job no longer shown.
-  const startCount = useRef(0);
+  const startCountRef = useRef(0);
 
   // Cancel unmounts when the job stops running; keep keyboard focus in the form.
   useEffect(() => {
-    if (isRunning || !shouldRestoreFocus.current) return;
-    shouldRestoreFocus.current = false;
-    const target = runButton.current?.disabled === false ? runButton.current : promptField.current;
+    if (isRunning || !shouldRestoreFocusRef.current) return;
+    shouldRestoreFocusRef.current = false;
+    const target = runButtonRef.current?.disabled === false ? runButtonRef.current : promptFieldRef.current;
     target?.focus();
   }, [isRunning]);
 
@@ -50,19 +50,19 @@ export function JobPanel({ client, harness, pollIntervalMs = DEFAULT_POLL_INTERV
       isCurrent = false;
       clearTimeout(timer);
     }
-    stopPolling.current = stop;
+    stopPollingRef.current = stop;
     return stop;
   }, [client, error, job, pollIntervalMs]);
 
   /** Records whether Cancel has focus, ahead of a state change that unmounts it. */
   function noteCancelFocus(): void {
-    shouldRestoreFocus.current = document.activeElement === cancelButton.current;
+    shouldRestoreFocusRef.current = document.activeElement === cancelButtonRef.current;
   }
 
   async function startJob(event: SyntheticEvent): Promise<void> {
     event.preventDefault();
     if (isRunning || isStarting) return;
-    startCount.current += 1;
+    startCountRef.current += 1;
     setIsStarting(true);
     setError(undefined);
     try {
@@ -75,16 +75,16 @@ export function JobPanel({ client, harness, pollIntervalMs = DEFAULT_POLL_INTERV
   }
 
   async function cancelJob(id: string): Promise<void> {
-    const startCountAtCancel = startCount.current;
+    const startCountAtCancel = startCountRef.current;
     try {
       const cancelled = await client.cancelJob(id);
-      if (startCount.current !== startCountAtCancel) return;
-      stopPolling.current?.();
+      if (startCountRef.current !== startCountAtCancel) return;
+      stopPollingRef.current?.();
       noteCancelFocus();
       setJob(cancelled);
     } catch (cancelError: unknown) {
-      if (startCount.current !== startCountAtCancel) return;
-      stopPolling.current?.();
+      if (startCountRef.current !== startCountAtCancel) return;
+      stopPollingRef.current?.();
       noteCancelFocus();
       setError(cancelError);
     }
@@ -95,7 +95,7 @@ export function JobPanel({ client, harness, pollIntervalMs = DEFAULT_POLL_INTERV
       <label htmlFor="prompt">Prompt</label>
       <textarea
         id="prompt"
-        ref={promptField}
+        ref={promptFieldRef}
         rows={4}
         value={prompt}
         onChange={(event) => setPrompt(event.target.value)}
@@ -103,14 +103,14 @@ export function JobPanel({ client, harness, pollIntervalMs = DEFAULT_POLL_INTERV
       <div className="row">
         <button
           type="submit"
-          ref={runButton}
+          ref={runButtonRef}
           disabled={harness === undefined || prompt.trim() === ''}
           aria-disabled={isRunning || isStarting}
         >
           Run
         </button>
         {isRunning && (
-          <button type="button" ref={cancelButton} onClick={() => void cancelJob(job.id)}>
+          <button type="button" ref={cancelButtonRef} onClick={() => void cancelJob(job.id)}>
             Cancel
           </button>
         )}
