@@ -30,15 +30,17 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "@williamthorsen/eslint-config-typescript": "catalog:",
     "@williamthorsen/nmr": "catalog:",
     "eslint": "catalog:",
-    "eslint-plugin-react": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
     "happy-dom": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

@@ -66,6 +66,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
     "@modelcontextprotocol/client": "2.6.0",
     "@testing-library/dom": "catalog:",
     "@testing-library/react": "catalog:",
@@ -74,8 +75,9 @@
     "@types/react-dom": "catalog:",
     "@types/ws": "8.18.2",
     "@vitejs/plugin-react": "catalog:",
+    "@williamthorsen/eslint-config-typescript": "catalog:",
     "@williamthorsen/nmr": "catalog:",
-    "eslint-plugin-react": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
     "happy-dom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
